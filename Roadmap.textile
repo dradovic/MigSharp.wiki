@@ -1,0 +1,2 @@
+h3. Undefined
+* CLUSTERED vs NON-CLUSTERED option when creating tables
