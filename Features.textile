@@ -14,9 +14,22 @@ MigSharp is designed to be adoptable by legacy applications that have their own 
 
 Also, the name of MigSharp's versioning table if freely configurable should there be a collision.
 
+h3. Non-colliding Versioning
+
+MigSharp encourages its users by convention to use non-colliding versioning "timestamps" and filenames. The timestamps are encoded in the filename as post-fixed numbers. E.g. <code>Migration20100708113520</code>. Adopting this convention, two teams can introduce new migrations without the need of synchronization. Merging their branches into the trunk is collision free.
+If a migration with a slightly older timestamp is introduced later, MigSharp executes it "a posteriori" as it keeps a list of all executed migrations.
+
 h3. Transactional Migrations
 
 Each migration runs in a transaction of its own and therefore is guaranteed to succeed or fail as a whole.
+
+h3. Custom SQL
+
+Migrations can also specify hand-coded SQL if needed. These SQL statements are simply executed during the migration as such. They can also be made conditional depending on the underlying provider:
+
+<code>
+db.Execute("...").IfUsing("System.Data.SqlClient");
+</code>
 
 h3. Client-side Migrations
 
