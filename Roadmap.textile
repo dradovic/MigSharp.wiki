@@ -5,4 +5,5 @@ h3. 1.1 (end of Q3)
 * Generic validation of migrations against specific providers
 
 h3. Undefined
+* Sort order option when creating indexes
 * CLUSTERED vs NON-CLUSTERED option when creating tables
