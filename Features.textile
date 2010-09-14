@@ -1,0 +1,7 @@
+h3. Fluent Interface for Schema Modifications
+
+All schema modifications can be specified in any .NET language. MigSharp offers an intuitive fluent interface for these operations.
+
+h3. Module Support
+
+Sometimes modules of an application need to co-exist in the same database and have their own versioning. MigSharp migrations can be annotated with a module name to allow for this scenario.
