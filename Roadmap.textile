@@ -12,6 +12,7 @@ h3. 2.0 (end of Q4/2010)
 * Support for Teradata
 
 h3. Undefined
+* Support of data migrations with a ANSI SQL class
 * Support for PostgreSQL
 * Sort order option when creating indexes
 * CLUSTERED vs NON-CLUSTERED option when creating tables
