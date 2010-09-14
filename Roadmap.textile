@@ -1,5 +1,8 @@
 h3. 1.0 (end of Q2)
 * First release
 
+h3. 1.1 (end of Q3)
+* Generic validation of migrations against specific providers
+
 h3. Undefined
 * CLUSTERED vs NON-CLUSTERED option when creating tables
