@@ -12,6 +12,7 @@ h3. 2.0 (end of Q1/2011)
 * Support for Teradata
 
 h3. Undefined
+* Use the "Common Infrastructure Libraries for .NET":http://netcommon.sourceforge.net/index.html for logging
 * Baseline scripts / auto-generation of migrations from an existing schema
 * Support of data migrations with a ANSI SQL class
 * Support for PostgreSQL
