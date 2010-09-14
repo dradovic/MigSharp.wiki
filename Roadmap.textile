@@ -1,2 +1,5 @@
+h3. 1.0 (end of Q2)
+* First release
+
 h3. Undefined
 * CLUSTERED vs NON-CLUSTERED option when creating tables
