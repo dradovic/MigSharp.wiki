@@ -1,13 +1,17 @@
-h3. 1.0 (end of Q2)
+h3. 1.0 (end of Q2/2010)
 * First release
 ** Support for SQL Server
 
-h3. 1.1 (end of Q3)
+h3. 1.1 (end of Q3/2010)
+* Support for SQL Server CE
 * Generic validation of migrations against specific providers
 
-h3. Undefined
+h3. 2.0 (end of Q4/2010)
 * Support for Oracle
-* Support for SQL Server CE
 * Support for MySQL
+* Support for Teradata
+
+h3. Undefined
+* Support for PostgreSQL
 * Sort order option when creating indexes
 * CLUSTERED vs NON-CLUSTERED option when creating tables
