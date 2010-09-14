@@ -1,6 +1,6 @@
 h3. 1.0 (end of Q2/2010)
 * First release
-** Support for SQL Server
+** Support for SQL Server 2005/2008
 
 h3. 1.1 (end of Q3/2010)
 * Support for SQL Server CE
