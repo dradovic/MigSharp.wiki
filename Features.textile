@@ -14,6 +14,10 @@ MigSharp is designed to be adoptable by legacy applications that have their own 
 
 Also, the name of MigSharp's versioning table if freely configurable should there be a collision.
 
+h3. Compatibility Validation
+
+Migrations can be checked for compatibility issues against all database platforms that should be supported.
+
 h3. Non-colliding Versioning
 
 MigSharp encourages its users by convention to use non-colliding versioning "timestamps" and filenames. The timestamps are encoded in the filename as post-fixed numbers. E.g. <code>Migration20100708113520</code>. Adopting this convention, two teams can introduce new migrations without the need of synchronization. Merging their branches into the trunk is collision free.
