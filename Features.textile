@@ -29,11 +29,12 @@ Each migration runs in a transaction of its own and therefore is guaranteed to s
 
 h3. Custom SQL
 
-Migrations can also specify hand-coded SQL if needed.
+Migrations can also specify hand-coded SQL if needed. Example:
 
-<code>
-db.Execute("some custom SQL...");
-</code>
+<code>if (db.Context.ProviderMetadata.Name == ProviderNames.Oracle)
+{
+   db.Execute("some custom SQL...");
+}</code>
 
 h3. Client-side Migrations
 
