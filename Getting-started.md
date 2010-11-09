@@ -1,4 +1,4 @@
-First, you have to write a migration. You do this by implementing the `IMigration` interface and applying the `MigrationExportAttribute`. For example:
+First, you want to write a migration. You do this by implementing the `IMigration` interface and applying the `MigrationExportAttribute`. For example:
 ```c#
     [MigrationExport]
     internal class Migration1 : IMigration
@@ -10,6 +10,7 @@ First, you have to write a migration. You do this by implementing the `IMigratio
         }
     }
 ```
+Note that the timestamp of the migration is inferred by its postfix. In the example above, this is 1.
 
 The actual execution of migrations on a specific database is performed using the `Migrator` type. In order to instantiate it, you need to provide the connection string and the name of the database provider:
 ```c#
