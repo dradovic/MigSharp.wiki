@@ -16,7 +16,7 @@ The actual execution of migrations on a specific database is performed using the
 ```c#
 var migrator = new Migrator(connectionString, ProviderNames.SqlServer);
 ```
-To update the database to the latest version, simply call `MigrateAll` and pass-in the assembly where you have defined the migration:
+To update the database to the latest version, simply call `MigrateAll` and pass-in the assembly where you have defined the migration. For example:
 ```c#
 migrator.MigrateAll(typeof(Migration1).Assembly);
 ```
