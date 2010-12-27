@@ -1,0 +1,2 @@
+#### I'm getting a `Cannot insert the value NULL into column '...'` when altering a column to not-nullable altough I specify a default value
+The SQL Server provider has to add the default constraint as a separate step. Therefore, first `UPDATE` your `NULL`s to the default value, then alter the column.
