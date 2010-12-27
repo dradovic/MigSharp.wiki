@@ -12,7 +12,7 @@ You need to create the table in 2 steps:
                 .WithNotNullableColumn("Col2", DbType.String).OfSize(255);
                 ...
 ```
-# Add the primary key to the table by specifying the columns in the order you want them:
+# Add the primary key to the table and specify the columns in the order you want them to appear in the PK definition:
 ```c#
             db.Tables["MyTable"].AddPrimaryKey()
                 .OnColumn("Col2")
