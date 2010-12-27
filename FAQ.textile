@@ -2,13 +2,31 @@ h4. How do I specify @NVARCHAR(MAX)@ or @CLOB@ as the data type of a column?
 
 Simply use @DbType.String@ without specifying the size. Depending on the chosen provider, this translates into @NVARCHAR(MAX)@ or @CLOB@.
 
+h4. How can I group multiple columns into one unique constraint?
+
+There are two alternatives of achieving this:
+* When creating the table, use the *same* constraint name for all involved columns. For example:
+```c#
+            db.CreateTable("MyTable")
+                .WithNotNullableColumn("Col1", DbType.Int32).Unique("MyUniqueConstraint")
+                .WithNotNullableColumn("Col2", DbType.String).OfSize(255).Unique("MyUniqueConstraint");
+                ...
+```
+* Or add the unique constraint *after* creating the table. For example:
+```c#
+            db.Tables["MyTable"].AddUniqueConstraint("MyUniqueConstraint")
+                .OnColumn("Col1")
+                .OnColumn("Col2");
+
+```
+
 h4. I'm getting a @Cannot insert the value NULL into column '...'@ when altering a column to not-nullable altough I specify a default value
 
 The SQL Server provider can only add the default constraint *after* changing the column definition. Therefore, first @UPDATE@ all @NULL@ values to the default value, then alter the column.
 
 h4. I want to my multi-column primary key to be defined in a different order as the columns appear in the @CreateTable@ statement
 
-You need to create the table in 2 steps:
+You need to create the table in two steps:
 # Create the table without specifying the primary keys. For example:
 ```c#
             db.CreateTable("MyTable")
