@@ -1,6 +1,0 @@
-h3. 
-[[Getting Started]]
-[[Features]]
-[[Roadmap]]
-[[License]]
-[[FAQ]]
