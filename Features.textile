@@ -1,10 +1,10 @@
 h3. Fluent Interface for Schema Modifications
 
-All schema modifications can be specified in any .NET language. MigSharp offers an intuitive fluent interface for these operations.
+All schema modifications can be specified in any .NET language and run on all supported platforms. Mig# offers an intuitive fluent interface for these operations.
 
 h3. Multi-Module Support
 
-Sometimes modules of an application need to co-exist in the same database and have their own versioning. MigSharp migrations can be annotated with a module name to allow for this scenario.
+Sometimes modules of an application need to co-exist in the same database and have their own versioning. Mig# migrations can be annotated with a module name to allow for this scenario.
 
 h3. Compatibility Validation
 
@@ -16,16 +16,16 @@ Currently, Mig# offers support for SQL Server (2005/2008), Oracle, and Teradata.
 
 h3. Legacy Integration
 
-MigSharp is designed to be adoptable by legacy applications that have their own versioning system in place. There are two possible levels of integration:
-# The legacy application wants to completely replace its custom versioning mechanism. It can do so by specifying a method that tells MigSharp what the current version of a given database is. MigSharp then initializes its versioning table under the assumption that all previous migrations have already been executed and only executes the current pending ones.
-# The legacy application wants to keep its versioning mechanism but wants to specify new migrations using MigSharp. It can do so by implementing an interface that abstracts the versioning.
+Mig# is designed to be adoptable by legacy applications that have their own versioning system in place. There are two possible levels of integration:
+# The legacy application wants to completely replace its custom versioning mechanism. It can do so by specifying a method that tells Mig# what the current version of a given database is. Mig# then initializes its versioning table under the assumption that all previous migrations have already been executed and only executes the current pending ones.
+# The legacy application wants to keep its versioning mechanism but wants to specify new migrations using Mig#. It can do so by implementing an interface that abstracts the versioning.
 
-Also, the name of MigSharp's versioning table if freely configurable should there be a collision.
+Also, the name of Mig#'s versioning table if freely configurable should there be a collision.
 
 h3. Non-colliding Versioning
 
-MigSharp encourages its users by convention to use non-colliding versioning "timestamps" and filenames. The timestamps are encoded in the filename as post-fixed numbers. E.g. <code>Migration20100708113520</code>. Adopting this convention, two teams can introduce new migrations without the need of synchronization. Merging their branches into the trunk is collision free.
-If a migration with a slightly older timestamp is introduced later, MigSharp executes it "a posteriori" as it keeps a list of all executed migrations.
+Mig# encourages its users by convention to use non-colliding versioning "timestamps" and filenames. The timestamps are encoded in the filename as post-fixed numbers. E.g. <code>Migration20100708113520</code>. Adopting this convention, two teams can introduce new migrations without the need of synchronization. Merging their branches into the trunk is collision free.
+If a migration with a slightly older timestamp is introduced later, Mig# executes it "a posteriori" as it keeps a list of all executed migrations.
 
 h3. Transactional Migrations
 
