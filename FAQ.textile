@@ -1,10 +1,10 @@
 h4. How do I specify @NVARCHAR(MAX)@ or @CLOB@ as the data type of a column?
 
-Simply use the @DbType.String@ without specifying the size. Depending on the chosen provider, this translates into @NVARCHAR(MAX)@ or @CLOB@.
+Simply use @DbType.String@ without specifying the size. Depending on the chosen provider, this translates into @NVARCHAR(MAX)@ or @CLOB@.
 
 h4. I'm getting a @Cannot insert the value NULL into column '...'@ when altering a column to not-nullable altough I specify a default value
 
-The SQL Server provider can only add the default constraint *after* changing the column definition. Therefore, first @UPDATE@ your @NULL@s to the default value, then alter the column.
+The SQL Server provider can only add the default constraint *after* changing the column definition. Therefore, first @UPDATE@ all @NULL@ values to the default value, then alter the column.
 
 h4. I want to my multi-column primary key to be defined in a different order as the columns appear in the @CreateTable@ statement
 
