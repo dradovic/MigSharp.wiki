@@ -16,7 +16,7 @@ Also, the name of MigSharp's versioning table if freely configurable should ther
 
 h3. Compatibility Validation
 
-Migrations can be checked for compatibility issues against all database platforms that should be supported. This way, future problems can be detected without having to run the migration on a specific platform.
+Migrations are checked for compatibility issues against all database platforms that should be supported. This way, future problems can be detected without having to run the migration on a specific platform.
 
 h3. Non-colliding Versioning
 
