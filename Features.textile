@@ -6,6 +6,14 @@ h3. Multi-Module Support
 
 Sometimes modules of an application need to co-exist in the same database and have their own versioning. MigSharp migrations can be annotated with a module name to allow for this scenario.
 
+h3. Compatibility Validation
+
+Migrations are checked for compatibility issues against all database platforms that should be supported. This way, future problems can be detected without having to run the migration on a specific platform.
+
+h3. Support for Industry Standard Relational Databases
+
+Currently, Mig# offers support for SQL Server (2005/2008), Oracle, and Teradata. More to come. Contributors are welcome :)
+
 h3. Legacy Integration
 
 MigSharp is designed to be adoptable by legacy applications that have their own versioning system in place. There are two possible levels of integration:
@@ -13,10 +21,6 @@ MigSharp is designed to be adoptable by legacy applications that have their own 
 # The legacy application wants to keep its versioning mechanism but wants to specify new migrations using MigSharp. It can do so by implementing an interface that abstracts the versioning.
 
 Also, the name of MigSharp's versioning table if freely configurable should there be a collision.
-
-h3. Compatibility Validation
-
-Migrations are checked for compatibility issues against all database platforms that should be supported. This way, future problems can be detected without having to run the migration on a specific platform.
 
 h3. Non-colliding Versioning
 
