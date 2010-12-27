@@ -1,0 +1,20 @@
+h4. I'm getting a `Cannot insert the value NULL into column '...'` when altering a column to not-nullable altough I specify a default value
+
+The SQL Server provider can only add the default constraint *after* changing the column definition. Therefore, first `UPDATE` your `NULL`s to the default value, then alter the column.
+
+h4. I want to my multi-column primary key to be defined in a different order as the columns appear in the `CreateTable` statement
+
+You need to create the table in 2 steps:
+# Create the table without specifying the primary keys. For example:
+```c#
+            db.CreateTable("MyTable")
+                .WithNotNullableColumn("Col1", DbType.Int32)
+                .WithNotNullableColumn("Col2", DbType.String).OfSize(255);
+                ...
+```
+# Add the primary key to the table by specifying the columns in the order you want them:
+```c#
+            db.Tables["MyTable"].AddPrimaryKey()
+                .OnColumn("Col2")
+                .OnColumn("Col1");
+```
