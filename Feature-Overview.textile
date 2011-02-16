@@ -8,7 +8,7 @@ Sometimes modules of an application need to co-exist in the same database and ha
 
 h3. Compatibility Validation
 
-Migrations are checked for compatibility issues against all database platforms that should be supported. This way, problems can be detected without first having to run the migration on a specific platform.
+Migrations are checked for compatibility issues against all database platforms that should be supported by your application. This way, problems can be detected without first having to run the migration on a specific platform.
 
 h3. Support for Industry Standard Relational Databases
 
