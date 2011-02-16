@@ -10,7 +10,8 @@ TODO: add detailed content. For the time being, see [[Quickstart]].
 
 h4. Validation
 
-When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warning.
+When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warning (see below).
+Although in general, Mig# tries to have a broad coverage of potential cross-db issues, its validation framework cannot substitute for real integration tests of your data access layer (DAL). If you are really serious about supporting a specific database platform, you must add integration tests for this specific platform to test your DAL (which Mig# typically is only a minor portion of it).
 
 h5. Validation Errors
 
