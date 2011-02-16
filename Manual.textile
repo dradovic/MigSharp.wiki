@@ -68,7 +68,18 @@ The maximum length of the tag is 2000 characters.
 
 h4. Executing Migrations
 
-TODO: add detailed content. For the time being, see [[Quickstart]].
+Once you have implemented one or more migrations as described above, you want to execute them against a specific database. You can do so by instantiating a @Migrator@ instance and then call the @MigrateAll@ method. For example:
+```c#
+            var migrator = new Migrator(ConnectionString, ProviderNames.SqlServer2008);
+            migrator.MigrateAll(Assembly.GetExecutingAssembly());
+```
+
+The first argument to the constructor of @Migrator@ is a connection-string to the database that should be upgraded (or downgraded). Mig# uses the ADO.NET @System.Data.Common.DbProviderFactory@ type to connect to the database (see [[http://msdn.microsoft.com/en-us/library/system.data.common.dbproviderfactory.aspx]]). The second parameter is a name that uniquely refers to the "provider" that Mig# should use to execute the migrations. Use the static @ProviderNames@ class to get a list of possible providers. Each provider corresponds to a specific database platform.
+The @MigrateAll@ method expects to get the assembly where your migrations are declared. It uses MEF to import these.
+
+If you need to downgrade or upgrade to a specific timestamp (version), you can use the @MigrateTo@ method (instead of @MigrateAll@). Whereas @MigrateAll@ simply executes all pending migrations, @MigrateTo@ targets a specific timestamp. If there are migrations with higher timestamps than the targeted timestamp that have already been executed before, these will be reversed by calling their @Down@ method. This is how you can undo migrations.
+
+There are more advanced options and methods on the @Migrator@ class that will not be treated here but the API should be self-explainable.
 
 h3. Validation
 
