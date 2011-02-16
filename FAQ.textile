@@ -41,6 +41,10 @@ You need to create the table in two steps:
                 .OnColumn("Col1");
 ```
 
+h4. I'm getting a validation error saying that the maximum size of the decimal data type is 28, although I know that my database platform supports more
+
+This is a restriction of the decimal type of the CLR (see [[http://support.microsoft.com/kb/932288]]).
+
 h4. The source code does not compile
 
 This is correct. Not all projects compile straight from the repository. Namely, the NUnit projects for database platforms that have external dependencies. These dependencies cannot be committed to the repository due to licensing and size issues. You have to download and install them yourself. For example Server Management Objects (SMO), or the SQL Server CE4 assemblies.
