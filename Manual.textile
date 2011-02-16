@@ -2,9 +2,15 @@ h3. Migrations
 
 h4. Writing Migrations
 
+h5. Definition
+
+bq. A migration (step) contains instructions of how to alter the state of a database from one version to another.
+
+The important thing to note here is that one specific version denotes a well-defined state of the database. This is the crux of database migration frameworks. Given a database at a specific version, you exactly know the state of that database. This does not necessarily include the data stored in it (except maybe for some default data that you deliver a part of your application), but rather includes the schema.
+
 h5. Implementing the @IMigration@ or @IReversibleMigration@ interface
 
-
+The first thing you have to do when writing a migration 
 
 h4. Executing Migrations
 
