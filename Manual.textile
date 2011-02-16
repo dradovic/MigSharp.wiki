@@ -1,27 +1,29 @@
-h4. Migrations
+h3. Migrations
 
-h5. Writing Migrations
+h4. Writing Migrations
+
+h5. Implementing the @IMigration@ or @IReversibleMigration@ interface
+
+
+
+h4. Executing Migrations
 
 TODO: add detailed content. For the time being, see [[Quickstart]].
 
-h5. Executing Migrations
-
-TODO: add detailed content. For the time being, see [[Quickstart]].
-
-h4. Validation
+h3. Validation
 
 When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warning (see below).
 Although in general, Mig# tries to have a broad coverage of potential cross-db issues, its validation framework cannot substitute for real integration tests of your data access layer (DAL). If you are really serious about supporting a specific database platform, you must add integration tests for this specific platform to test your DAL (which Mig# typically is only a minor portion of it).
 
-h5. Validation Errors
+h4. Validation Errors
 
 In the case of validation errors, the whole migration is aborted with a @InvalidOperationException@.
 
-h5. Validation Warnings
+h4. Validation Warnings
 
 Validation warnings are written to the general trace log. Once, the implication of a warning is understood, you can suppress specific warnings using the @MigrationOptions@ type (which is passed to the @Migrator@).
 
-h4. Tracing
+h3. Tracing
 
 You can configure Mig#'s tracing using the @MigrationOptions@ type. There are three trace sources:
 * General
