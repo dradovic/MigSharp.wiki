@@ -1,0 +1,21 @@
+h4. Migrations
+
+h5. Writing Migrations
+
+TODO: add detailed content. For the time being, see [[Quickstart]].
+
+h5. Executing Migrations
+
+TODO: add detailed content. For the time being, see [[Quickstart]].
+
+h4. Validation
+
+When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warning.
+
+h5. Validation Errors
+
+In the case of validation errors, the whole migration is aborted with a @InvalidOperationException@.
+
+h5. Validation Warnings
+
+Validation warnings are written to the general trace log. Once, the implication of a warning is understood, you can suppress specific warnings using the @MigrationOptions@ type (which is passed to the @Migrator@).
