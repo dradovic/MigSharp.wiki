@@ -1,0 +1,5 @@
+This page contains known issues and restrictions which are currently not reported by Mig#'s validation framework. Please read these carefully to be aware.
+
+h4. Teradata
+
+Teradata automatically creates primary keys for each table regardless if you have specified them or not. Furthermore, they cannot be dropped retrospectively unless dropping the whole table. So be careful when supporting Teradata. Always define primary keys explicitly.
