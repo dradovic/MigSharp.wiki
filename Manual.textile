@@ -85,6 +85,15 @@ h3. Specifying Schema Changes (The Fluent API)
 
 Mig# uses a fluent API to define schema changes of a migration (see previous examples). The API against @IDatabase@ should be self-explanatory and is well documented using xml-doc. It supports creation of tables, foreign keys, indexes, unique constraints, etc. I will not document every method in detail here. Instead, let me just mention a few noteworthy features. For very specific questions, you might also want to check-out the [[FAQ]].
 
+h4. Conditional Migration Logic
+
+Sometimes it happens that you have to use specific logic depending on the underlying database platform. In these cases, you can query the migration context to do conditional branching in your migration. For example:
+```c#
+            if (db.Context.ProviderMetadata.Name == ProviderNames.SqlServerCe4)
+            {
+                 // do some SQL Server CE4 specific logic here...
+```
+
 h4. Executing Custom SQL
 
 Basically, there are two ways of executing hand-rolled SQL in a migration. Both alternatives correspond to overloads of the @IDatabase.Execute@ method:
@@ -102,8 +111,6 @@ Basically, there are two ways of executing hand-rolled SQL in a migration. Both 
                 command.Transaction = context.Transaction;
                 command.CommandText = ...
 ```
-
-h4. How to specify LOBs
 
 h3. Validation
 
