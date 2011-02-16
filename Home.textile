@@ -1,6 +1,8 @@
-h4. [[Getting Started]]
+h4. [[Quickstart]]
 
-h4.  [[Features]]
+h4. [[Feature Overview]]
+
+h4. [[Manual]]
 
 h4. [[Roadmap]]
 
