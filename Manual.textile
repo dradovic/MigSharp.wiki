@@ -19,3 +19,18 @@ In the case of validation errors, the whole migration is aborted with a @Invalid
 h5. Validation Warnings
 
 Validation warnings are written to the general trace log. Once, the implication of a warning is understood, you can suppress specific warnings using the @MigrationOptions@ type (which is passed to the @Migrator@).
+
+h4. Tracing
+
+You can configure Mig#'s tracing using the @MigrationOptions@ type. There are three trace sources:
+* General
+  Contains general trace messages.
+* Sql
+  All emitted SQL code is publish through this event source.
+* Performance
+  Contains trace messages that tell how long it took to perform certain actions.
+
+You can set the trace levels for each of these individually. For instance, if you want to trace all SQL queries emitted to the database, call
+```c#
+            MigrationOptions.SetSqlTraceLevel(SourceLevels.All);
+```
