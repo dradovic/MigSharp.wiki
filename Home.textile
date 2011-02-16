@@ -10,4 +10,4 @@ h4. [[License]]
 
 h4. [[FAQ]]
 
-h4. [[Known Issues / Restrictions]]
+h4. [[Known Issues]]
