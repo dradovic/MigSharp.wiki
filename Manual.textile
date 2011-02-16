@@ -25,6 +25,13 @@ As you can see, there's only one method to implement: the @Up@ method. As sole p
                 .WithNotNullableColumn("Name", DbType.String).OfSize(255);
 ```
 
+This is it. However, sometimes you also want to make your migration reversible (although this might be very hard to do for every migration). In this case, implement the @IReversibleMigration@ interface (which inherits from the @IMigration@ interface) which adds another method called @Down@. In our previous example you would do:
+```c#
+            db.Tables["Customers"].Drop();
+```
+
+Note the usage of the indexer on the @Tables@ collection. This collection contains all existing tables that were created before. More specifically, it only acts as if it would know all tables. You can specify any table name as a parameter to the indexer. If that table does not exist at run-time, you will get a @System.Data.Common.DbException@ (which will roll-back the migration step).
+
 h4. Executing Migrations
 
 TODO: add detailed content. For the time being, see [[Quickstart]].
