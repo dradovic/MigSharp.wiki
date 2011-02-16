@@ -11,3 +11,5 @@ h4. [[License]]
 h4. [[FAQ]]
 
 h4. [[Known Issues]]
+
+h4. [[Contributors]]
