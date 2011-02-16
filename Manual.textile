@@ -81,6 +81,30 @@ If you need to downgrade or upgrade to a specific timestamp (version), you can u
 
 There are more advanced options and methods on the @Migrator@ class that will not be treated here but the API should be self-explainable.
 
+h3. Specifying Schema Changes (The Fluent API)
+
+Mig# uses a fluent API to define schema changes of a migration (see previous examples). The API against @IDatabase@ should be self-explanatory and is well documented using xml-doc. It supports creation of tables, foreign keys, indexes, unique constraints, etc. I will not document every method in detail here. Instead, let me just mention a few noteworthy features. For very specific questions, you might also want to check-out the [[FAQ]].
+
+h4. Executing Custom SQL
+
+Basically, there are two ways of executing hand-rolled SQL in a migration. Both alternatives correspond to overloads of the @IDatabase.Execute@ method:
+
+1. Directly pass a SQL query to be executed. If you do so, make sure to use ANSI SQL that runs on all supported platforms. For example: 
+```c#
+            db.Execute(@"UPDATE ""Customers"" SET Name = 'Unknown'");
+```
+
+2. Specify a call-back that receives the (open) connection and the transaction in which the migration is being executed. This gives you the full flexibility of performing custom ADO.NET logic inside a migration. For example:
+```c#
+            db.Execute(context =>
+            {
+                IDbCommand command = context.Connection.CreateCommand();
+                command.Transaction = context.Transaction;
+                command.CommandText = ...
+```
+
+h4. How to specify LOBs
+
 h3. Validation
 
 When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warning (see below).
