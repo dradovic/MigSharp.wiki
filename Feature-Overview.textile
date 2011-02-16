@@ -33,6 +33,10 @@ h3. Transactional Migrations
 
 Each migration runs in a transaction of its own and therefore is guaranteed to succeed or fail as a whole.
 
+h3. Deterministic SQL Generation
+
+All of the executing SQL is generated solely from the logic contained within the migrations: there are no queries performed against a database that modify any of the generated SQL. This property allows for a static inspection of the generated SQL by a DB administrator if needed. If needed, all migrations could be exported into a file and ran manually without Mig# (note that Mig# currently does not have this option, but it could easily be extended to support this scenario).
+
 h3. Custom SQL
 
 Migrations can also specify hand-coded SQL if needed. Example:
