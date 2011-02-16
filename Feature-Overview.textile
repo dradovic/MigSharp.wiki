@@ -22,6 +22,8 @@ Mig# is designed to be adoptable by legacy applications that have their own vers
 
 Also, the name of Mig#'s versioning table if freely configurable should there be a collision.
 
+Finally, Mig# targets .NET 3.5 and .NET 4.0.
+
 h3. Non-colliding Versioning
 
 Mig# encourages its users by convention to use non-colliding versioning "timestamps" and filenames. The timestamps are encoded in the filename as post-fixed numbers. E.g. <code>Migration20100708113520</code>. Adopting this convention, two teams can introduce new migrations without the need of synchronization. Merging their branches into the trunk is collision free.
