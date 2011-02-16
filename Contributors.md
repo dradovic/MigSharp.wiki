@@ -1,3 +1,3 @@
 Special thanks go out to **Donovan Humphries** (the poor guy did the Oracle and Teradata support and continuously helped me in discussions and design decisions) and **Marcel Müller** (who contributed support for CE4 within one day (or night?) - and who continues to be one of the most inspiring sources to me).
 
-Love to all programmers that need to support more than one database platform for their product. I'm with you. ;)
+Love to all the programmers out there in the trenches that need to support more than one database platform (without Mig#) ;)
