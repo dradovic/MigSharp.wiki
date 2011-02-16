@@ -10,7 +10,20 @@ The important thing to note here is that one specific version denotes a well-def
 
 h5. Implementing the @IMigration@ or @IReversibleMigration@ interface
 
-The first thing you have to do when writing a migration 
+The first thing you have to do when writing a migration is to create a class which will hold the migration instructions and implement the @IMigration@ interface:
+```c#
+    public interface IMigration
+    {
+        void Up(IDatabase db);
+    }
+```
+
+As you can see, there's only one method to implement: the @Up@ method. As sole parameter, it gives you the database on which you can perform your changes. For instance, if you want to create a new table called "Customer" with one identity column called "Id" and one additional column called "Name", you would do something like this:
+```c#
+            db.CreateTable("Customers")
+                .WithPrimaryKeyColumn("Id", DbType.Int32).AsIdentity()
+                .WithNotNullableColumn("Name", DbType.String).OfSize(255);
+```
 
 h4. Executing Migrations
 
