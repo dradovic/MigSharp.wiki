@@ -57,9 +57,14 @@ The last missing step is to attribute the migration with the @MigrationExportAtt
 
 Mig# uses the Managed Extensibility Framework (MEF) to import all migrations.
 
-h5. Specifying the Module of a Migration
+h5. Optional: Specifying the Module of a Migration
 
-In order to support a multi-module scenario where each application module has its own database versioning all residing in the same database, Mig# allows for associating migrations with modules and upgrade (or downgrade) these independently. In order to associate a migration to a module, specify the optional @ModuleName@ parameter in the @[MigrationExport]@ attribute.
+In order to support a multi-module scenario where each application module has its own database versioning all residing in the same database, Mig# allows for associating migrations with modules and upgrade (or downgrade) these independently. In order to associate a migration to a module, specify the optional @ModuleName@ property in the @[MigrationExport]@ attribute.
+
+h5. Optional: Tagging a Migration
+
+Additionally, you can specify the optional @Tag@ property in the @[MigrationExport]@. This information will be stored in Mig#'s versioning table along with the migration's timestamp for you to use it otherwise. Mig# will not evaluate or process this parameter anywhere.
+The maximum length of the tag is 2000 characters.
 
 h4. Executing Migrations
 
