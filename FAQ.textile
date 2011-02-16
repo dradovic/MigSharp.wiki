@@ -40,3 +40,8 @@ You need to create the table in two steps:
                 .OnColumn("Col2")
                 .OnColumn("Col1");
 ```
+
+h4. The source code does not compile
+
+This is correct. Not all projects compile straight from the repository. Namely, the NUnit projects for database platforms that have external dependencies. These dependencies cannot be committed to the repository due to licensing and size issues. You have to download and install them yourself. For example Server Management Objects (SMO), or the SQL Server CE4 assemblies.
+However, note that the main projects @MigSharp@ and @MigSharp.NUnit@ should always compile in a fresh check-out.
