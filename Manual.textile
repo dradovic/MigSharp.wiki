@@ -43,6 +43,24 @@ In practice, you have two options to choose from (both with their up and down-si
 The advantage of the first approach is that database versions are easier to read an interpret. The timestamp number corresponds to exactly to one specific version of the database.
 The advantage of the second approach is that you can always add "missing" migrations in-between existing migrations. Mig# always keeps record of *all* executed migrations. When it spots a missing entry in the history of the executed steps, it executes the corresponding migration. Thus, the second approach also allows for conflict-free parallel development of migrations. If two developers add migrations at about the same time and one commits before the other, there will be no conflict. Even if the second committer's migration might have a lower time-stamp, Mig# will pick it up and execute it. This is opposed to the first alternative in which developers need to coordinate their efforts.
 
+h5. Exporting a Migration
+
+The last missing step is to attribute the migration with the @MigrationExportAttribute@. For example:
+```c#
+    [MigrationExport]
+    internal class Migration2 : IReversibleMigration
+    {
+        public void Up(IDatabase db)
+        {
+             ...
+```
+
+Mig# uses the Managed Extensibility Framework (MEF) to import all migrations.
+
+h5. Specifying the Module of a Migration
+
+In order to support a multi-module scenario where each application module has its own database versioning all residing in the same database, Mig# allows for associating migrations with modules and upgrade (or downgrade) these independently. In order to associate a migration to a module, specify the optional @ModuleName@ parameter in the @[MigrationExport]@ attribute.
+
 h4. Executing Migrations
 
 TODO: add detailed content. For the time being, see [[Quickstart]].
