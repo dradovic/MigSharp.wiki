@@ -30,7 +30,18 @@ This is it. However, sometimes you also want to make your migration reversible (
             db.Tables["Customers"].Drop();
 ```
 
-Note the usage of the indexer on the @Tables@ collection. This collection contains all existing tables that were created before. More specifically, it only acts as if it would know all tables. You can specify any table name as a parameter to the indexer. If that table does not exist at run-time, you will get a @System.Data.Common.DbException@ (which will roll-back the migration step).
+Note the usage of the indexer on the @Tables@ collection. This collection contains all existing tables that were created before. More specifically, it only acts as if it would know all tables. You can specify any table name as a parameter to the indexer. If that table does not exist at run-time, you will get a @System.Data.Common.DbException@ (which rolls-back the migration step).
+
+h5. Specifying the Timestamp (Version) of a Migration
+
+Mig# works with the concept of timestamps to denote specific database versions. Each migration is associated with one specific timestamp. A timestamp is simply a (@long@) number. So the question is, how does a migration specify the timestamp it belongs to? Answer: the timestamp is derived from the migration's type name. Each migration type name must be post-fixed with a (@long@) number.
+
+In practice, you have two options to choose from (both with their up and down-sides):
+# Use a linear naming scheme for your migrations (e.g. your migrations are called @Migration1@, @Migration2@, etc.).
+# Use time-stamp as version numbers (e.g. your migrations are called @Migration20110216175032@, @Migration20110216175412@, etc.).
+
+The advantage of the first approach is that database versions are easier to read an interpret. The timestamp number corresponds to exactly to one specific version of the database.
+The advantage of the second approach is that you can always add "missing" migrations in-between existing migrations. Mig# always keeps record of *all* executed migrations. When it spots a missing entry in the history of the executed steps, it executes the corresponding migration. Thus, the second approach also allows for conflict-free parallel development of migrations. If two developers add migrations at about the same time and one commits before the other, there will be no conflict. Even if the second committer's migration might have a lower time-stamp, Mig# will pick it up and execute it. This is opposed to the first alternative in which developers need to coordinate their efforts.
 
 h4. Executing Migrations
 
