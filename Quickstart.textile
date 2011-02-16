@@ -22,3 +22,5 @@ To update the database to the latest version, simply call @MigrateAll@ and pass-
 ```c#
 migrator.MigrateAll(typeof(Migration1).Assembly);
 ```
+
+This was a super-fast quick-intro for the caffeine drinkers amongst you. For more details, see the [[Manual]].
