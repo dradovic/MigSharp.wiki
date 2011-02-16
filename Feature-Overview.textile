@@ -1,6 +1,6 @@
 h3. Fluent Interface for Schema Modifications
 
-All schema modifications can be specified in any .NET language and run on all supported platforms. Mig# offers an intuitive fluent interface for these operations.
+All schema modifications can be specified in any .NET language and run on all supported database platforms. Mig# offers an intuitive fluent interface for these operations.
 
 h3. Multi-Module Support
 
@@ -8,11 +8,11 @@ Sometimes modules of an application need to co-exist in the same database and ha
 
 h3. Compatibility Validation
 
-Migrations are checked for compatibility issues against all database platforms that should be supported. This way, future problems can be detected without having to run the migration on a specific platform.
+Migrations are checked for compatibility issues against all database platforms that should be supported. This way, problems can be detected without first having to run the migration on a specific platform.
 
 h3. Support for Industry Standard Relational Databases
 
-Currently, Mig# offers support for SQL Server (2005/2008), Oracle, and Teradata. More to come. Contributors are welcome :)
+Currently, Mig# offers support for SQL Server (2005/2008/Ce4), Oracle, and Teradata. More to come. Contributors are welcome :)
 
 h3. Legacy Integration
 
