@@ -1,20 +1,21 @@
-h3. 1.0 (end of Q3/2010)
-* Support for SQL Server 2005/2008
+h3. 1.0.0 (Q1/2011)
+* Support for SQL Server 2005/2008/CE4
 * Support for Oracle
 * Support for Teradata
 
-h3. 1.1
-* Fixes known issues of 1.0
+h3. 1.0.1 (Bug-fixes for 1.0.0)
+* ?
 
-h3. 2.0
+h3. 1.1.0 (Next Minor Release, Q2/2011)
+* Console application to trigger migrations
 
 h3. Undefined
-* Support for MySQL
-* Support for SQL Server CE
-* Generic validation of migrations against specific providers
-* Use the "Common Infrastructure Libraries for .NET":http://netcommon.sourceforge.net/index.html for logging
+* MsBuild task to trigger migrations
+* PowerShell commandlet to trigger migrations
+* Support for MySQL, PostgreSQL, and other platforms
 * Baseline scripts / auto-generation of migrations from an existing schema
-* Support of data migrations with a ANSI SQL class
-* Support for PostgreSQL
 * Sort order option when creating indexes
 * CLUSTERED vs NON-CLUSTERED option when creating tables
+
+
+All features will be prioritized according to corresponding requests.
