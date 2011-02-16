@@ -12,7 +12,7 @@ Migrations are checked for compatibility issues against all database platforms t
 
 h3. Support for Industry Standard Relational Databases
 
-Currently, Mig# offers support for SQL Server (2005/2008/Ce4), Oracle, and Teradata. More to come. Contributors are welcome :)
+Currently, Mig# offers support for SQL Server (2005/2008/Ce4), Oracle, and Teradata. Most of these also come with explicit ODBC support. More to come. Contributors are welcome :)
 
 h3. Legacy Integration
 
