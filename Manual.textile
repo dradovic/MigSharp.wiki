@@ -150,3 +150,7 @@ You can set the trace levels for each of these individually. For instance, if yo
 ```c#
             MigrationOptions.SetSqlTraceLevel(SourceLevels.All);
 ```
+
+h3. Implementing Providers for other Database Platforms
+
+Doing so is simple. A provider needs to implement the @IProvider@ interface, specify a couple of attributes like @[Supports(DbType.Int32, CanBeUsedAsPrimaryKey = true)]@ to announce which data types it supports. Finally, it needs to export itself, like for example this one: @[ProviderExport(ProviderNames.Oracle, "Oracle.DataAccess.Client", MaximumDbObjectNameLength = 30)]@ and that's it. Well, almost. You probably want to add some integration tests. There's ready-to-inherit-from base types for this that execute all kinds of schema changes. Please have a look at the NUnit projects that come with the source code.
