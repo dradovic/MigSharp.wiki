@@ -94,6 +94,17 @@ h4. Validation Warnings
 
 Validation warnings are written to the general trace log. Once, the implication of a warning is understood, you can suppress specific warnings using the @MigrationOptions@ type (which is passed to the @Migrator@).
 
+h4. Supported Providers
+
+If you decide that your application will not support a specific database platform, then you can remove validation against the corresponding provider. Note that this should be quite a firm decision as adding support for a platform retrospectively is rather tedious when you have, for example, started using data types all over the place that are not supported by this platform.
+You can remove validation against specific providers by using the @MigrationOptions@ type. In the following example, validation for the ODBC Teradata provider is dropped:
+```c#
+            var options = new MigrationOptions();
+            options.SupportedProviders.Remove(ProviderNames.TeradataOdbc);
+            var migrator = new Migrator(ConnectionString, ProviderNames.Oracle, options);
+            ...
+```
+
 h3. Tracing
 
 You can configure Mig#'s tracing using the @MigrationOptions@ type. There are three trace sources:
