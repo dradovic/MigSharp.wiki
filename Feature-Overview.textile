@@ -1,6 +1,6 @@
 h3. Fluent Interface for Schema Modifications
 
-All schema modifications can be specified in any .NET language and run on all supported database platforms. Mig# offers an intuitive fluent interface for these operations.
+All schema modifications can be specified in any .NET language and run on all supported database platforms. Mig# offers an intuitive fluent interface for these operations. Thus, developers can concentrate on what they do best: programming in the language of their choice instead of having to learn x SQL dialects.
 
 h3. Multi-Module Support
 
