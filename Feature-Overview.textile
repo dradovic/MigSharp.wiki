@@ -20,9 +20,9 @@ Thus, Mig# also thrives to become a source of insights for cross-db programming.
 
 h3. Support for Industry Standard Relational Databases
 
-Currently, Mig# offers support for SQL Server (2005/2008/Ce4), Oracle, and Teradata. Most of these also come with explicit ODBC support. More to come. Contributors are welcome :)
+Currently, Mig# offers support for SQL Server (2005/2008/CE 4), Oracle, and Teradata. Most of these also come with explicit ODBC support. More to come. Contributors are welcome :)
 
-Note that the support for SQL Server CE4 is very handy for light-weight integration testing against a database.
+Note that the support for SQL Server CE 4 is very handy for light-weight integration testing against a database.
 
 h3. Legacy Integration
 
