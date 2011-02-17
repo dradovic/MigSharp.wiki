@@ -6,13 +6,23 @@ h3. Multi-Module Support
 
 Sometimes modules of an application need to co-exist in the same database and have their own versioning. Mig# migrations can be annotated with a module name to allow for this scenario.
 
-h3. Compatibility Validation
+h3. Compatibility Validation and Knowledge Pool
 
-Migrations are checked for compatibility issues against all database platforms that should be supported by your application. This way, problems can be detected without first having to run the migration on a specific platform.
+Migrations are checked for compatibility issues against all database platforms that you define should be supported by your application. This way, problems can be detected without first having to run the migration on a specific platform.
+Also, validation messages do not only point out a problem, but also try to give helpful tips on how to resolve the issue. For example, if you are using the GUID data type in one of your migrations, you will get the following validation warning for Oracle:
+```
+   Migration '...' uses the data type 'Guid' which is not fully supported by 'Oracle': 
+   Requires custom ADO.NET code to convert to/from a byte array (call Guid.ToByteArray(), Guid(byte[]))
+   and the DbParameter.DbType must be set to DbType.Binary.
+```
+
+Thus, Mig# also thrives to become a source of insights for cross-db programming.
 
 h3. Support for Industry Standard Relational Databases
 
 Currently, Mig# offers support for SQL Server (2005/2008/Ce4), Oracle, and Teradata. Most of these also come with explicit ODBC support. More to come. Contributors are welcome :)
+
+Note that the support for SQL Server CE4 is very handy for light-weight integration testing against a database.
 
 h3. Legacy Integration
 
