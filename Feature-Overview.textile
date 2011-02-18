@@ -3,7 +3,7 @@ h3. Fluent Interface for Schema Modifications
 All schema modifications can be specified in C# or any .NET language and run on all supported database platforms. Mig# offers an intuitive fluent interface for these operations. Thus, developers can concentrate on what they do best: programming in the language of their choice instead of having to learn x SQL dialects.
 It should be noted that the original idea of handling database migrations in such a way comes from the Ruby on Rails camp.
 
-h3. Automatic Tracking of Versions
+h3. Automatic Versioning
 
 Mig# keeps track of which migrations have been executed on a specific database and only applies missing ones.
 
