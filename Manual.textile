@@ -1,14 +1,14 @@
-h3. Migrations
+h2. Migrations
 
-h4. Writing Migrations
+h3. Writing Migrations
 
-h5. Definition
+h4. Definition
 
 bq. A migration (step) contains instructions of how to alter the state of a database from one version to another.
 
 The important thing to note here is that one specific version denotes a well-defined state of the database. This is the crux of database migration frameworks. Given a database at a specific version, you exactly know the state of that database. This does not necessarily include the data stored in it (except maybe for some default data that you deliver a part of your application), but rather includes the schema.
 
-h5. Implementing the @IMigration@ or @IReversibleMigration@ interface
+h4. Implementing the @IMigration@ or @IReversibleMigration@ interface
 
 The first thing you have to do when writing a migration is to create a class which will hold the migration instructions and implement the @IMigration@ interface:
 ```c#
@@ -32,7 +32,7 @@ This is it. However, sometimes you also want to make your migration reversible (
 
 Note the usage of the indexer on the @Tables@ collection. This collection contains all existing tables that were created before. More specifically, it only acts as if it would know all tables. You can specify any table name as a parameter to the indexer. If that table does not exist at run-time, you will get a @System.Data.Common.DbException@ (which rolls-back the migration step).
 
-h5. Specifying the Timestamp (Version) of a Migration
+h4. Specifying the Timestamp (Version) of a Migration
 
 Mig# works with the concept of timestamps to denote specific database versions. Each migration is associated with one specific timestamp. A timestamp is simply a (@long@) number. So the question is, how does a migration specify the timestamp it belongs to? Answer: the timestamp is derived from the migration's type name. Each migration type name must be post-fixed with a (@long@) number.
 
@@ -43,7 +43,7 @@ In practice, you have two options to choose from (both with their up and down-si
 The advantage of the first approach is that database versions are easier to read an interpret. The timestamp number corresponds to exactly to one specific version of the database.
 The advantage of the second approach is that you can always add "missing" migrations in-between existing migrations. Mig# always keeps record of *all* executed migrations. When it spots a missing entry in the history of the executed steps, it executes the corresponding migration. Thus, the second approach also allows for conflict-free parallel development of migrations. If two developers add migrations at about the same time and one commits before the other, there will be no conflict. Even if the second committer's migration might have a lower time-stamp, Mig# will pick it up and execute it. This is opposed to the first alternative in which developers need to coordinate their efforts.
 
-h5. Exporting a Migration
+h4. Exporting a Migration
 
 The last missing step is to attribute the migration with the @MigrationExportAttribute@. For example:
 ```c#
@@ -57,16 +57,16 @@ The last missing step is to attribute the migration with the @MigrationExportAtt
 
 Mig# uses the Managed Extensibility Framework (MEF) to import all migrations.
 
-h5. Optional: Specifying the Module of a Migration
+h4. Optional: Specifying the Module of a Migration
 
 In order to support a multi-module scenario where each application module has its own database versioning all residing in the same database, Mig# allows for associating migrations with modules and upgrade (or downgrade) these independently. In order to associate a migration to a module, specify the optional @ModuleName@ property in the @[MigrationExport]@ attribute.
 
-h5. Optional: Tagging a Migration
+h4. Optional: Tagging a Migration
 
 Additionally, you can specify the optional @Tag@ property in the @[MigrationExport]@. This information will be stored in Mig#'s versioning table along with the migration's timestamp for you to use it otherwise. Mig# will not evaluate or process this parameter anywhere.
 The maximum length of the tag is 2000 characters.
 
-h4. Executing Migrations
+h3. Executing Migrations
 
 Once you have implemented one or more migrations as described above, you want to execute them against a specific database. You can do so by instantiating a @Migrator@ instance and then call the @MigrateAll@ method. For example:
 ```c#
@@ -81,11 +81,11 @@ If you need to downgrade or upgrade to a specific timestamp (version), you can u
 
 There are more advanced options and methods on the @Migrator@ class that will not be treated here but the API should be self-explainable.
 
-h3. Specifying Schema Changes (The Fluent API)
+h2. Specifying Schema Changes (The Fluent API)
 
 Mig# uses a fluent API to define schema changes of a migration (see previous examples). The API against @IDatabase@ should be self-explanatory and is well documented using xml-doc. It supports creation of tables, foreign keys, indexes, unique constraints, etc. I will not document every method in detail here. Instead, let me just mention a few noteworthy features. For very specific questions, you might also want to check-out the [[FAQ]].
 
-h4. Conditional Migration Logic
+h3. Conditional Migration Logic
 
 Sometimes it happens that you have to use specific logic depending on the underlying database platform. In these cases, you can query the migration context to do conditional branching in your migration. For example:
 ```c#
@@ -94,7 +94,7 @@ Sometimes it happens that you have to use specific logic depending on the underl
                  // do some SQL Server CE4 specific logic here...
 ```
 
-h4. Executing Custom SQL
+h3. Executing Custom SQL
 
 Basically, there are two ways of executing hand-rolled SQL in a migration. Both alternatives correspond to overloads of the @IDatabase.Execute@ method:
 
@@ -112,20 +112,20 @@ Basically, there are two ways of executing hand-rolled SQL in a migration. Both 
                 command.CommandText = ...
 ```
 
-h3. Validation
+h2. Validation
 
 When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warning (see below).
 Although in general, Mig# tries to have a broad coverage of potential cross-db issues, its validation framework cannot substitute for real integration tests of your data access layer (DAL). If you are really serious about supporting a specific database platform, you must add integration tests for this specific platform to test your DAL (which Mig# typically is only a minor portion of it).
 
-h4. Validation Errors
+h3. Validation Errors
 
 In the case of validation errors, the whole migration is aborted with a @InvalidOperationException@.
 
-h4. Validation Warnings
+h3. Validation Warnings
 
 Validation warnings are written to the general trace log. Once, the implication of a warning is understood, you can suppress specific warnings using the @MigrationOptions@ type (which is passed to the @Migrator@).
 
-h4. Supported Providers
+h3. Supported Providers
 
 If you decide that your application will not support a specific database platform, then you can remove validation against the corresponding provider. Note that this should be quite a firm decision as adding support for a platform retrospectively is rather tedious when you have, for example, started using data types all over the place that are not supported by this platform.
 You can remove validation against specific providers by using the @MigrationOptions@ type. In the following example, validation for the ODBC Teradata provider is dropped:
@@ -136,7 +136,7 @@ You can remove validation against specific providers by using the @MigrationOpti
             ...
 ```
 
-h3. Tracing
+h2. Tracing
 
 You can configure Mig#'s tracing using the @MigrationOptions@ type. There are three trace sources:
 * General
@@ -151,7 +151,7 @@ You can set the trace levels for each of these individually. For instance, if yo
             MigrationOptions.SetSqlTraceLevel(SourceLevels.All);
 ```
 
-h3. Implementing New Providers for Other Database Platforms
+h2. Implementing New Providers for Other Database Platforms
 
 Doing so is simple. A provider needs to implement the @IProvider@ interface, specify which data types it supports by using attributes like this @[Supports(DbType.Int32, CanBeUsedAsPrimaryKey = true)]@, and finally, it needs to export itself, like for example this one: @[ProviderExport(ProviderNames.Oracle, "Oracle.DataAccess.Client", MaximumDbObjectNameLength = 30)]@ and that's it. Well, almost. You probably want to add some integration tests. There's ready-to-inherit-from base types for this that execute all kinds of schema changes. Please have a look at the NUnit projects that come with the source code.
 If a provider doesn't support a specific operation (for example SQL Server CE 4 does not support renaming of columns), it can simply throw a @NotSupportedException@ for that method. Mig#'s validation framework will pick-up this information and correspondingly raise validation errors if this method is used.
