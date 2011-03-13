@@ -7,6 +7,9 @@ h3. 1.0.1 (Bug-fixes for 1.0.0, on-demand)
 * ?
 
 h3. 1.1.0 (Next Minor Release, Q2/2011)
+* Support for SQLite
+
+h3. 1.2.0 (Next Minor Release, undefined)
 * Console application to trigger migrations
 
 h3. Undefined
