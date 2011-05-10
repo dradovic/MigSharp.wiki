@@ -1,16 +1,7 @@
-h3. 1.0.0 (Q1/2011)
-* Support for SQL Server 2005/2008/CE4
-* Support for Oracle
-* Support for Teradata
-
-h3. 1.0.1 (Bug-fixes for 1.0.0, on-demand)
-* ?
-
-h3. 1.1.0 (Next Minor Release, Q2/2011)
+h3. 1.1.0 (Q2/2011)
 * Support for SQLite
-
-h3. 1.2.0 (Next Minor Release, undefined)
-* Console application to trigger migrations
+* Command-line interface
+* Reverse engineer migration from existing schema (SQL Server)
 
 h3. Undefined
 * MsBuild task to trigger migrations
