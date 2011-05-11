@@ -136,6 +136,16 @@ You can remove validation against specific providers by using the @MigrationOpti
             ...
 ```
 
+h2. Moving Away From a Legacy Versioning Mechanism
+
+h3. Custom Bootstrapping
+
+Custom Bootstrapping is a mechanism that allows an application with a legacy schema versioning system to switch to Mig#.
+
+An application that wishes to do so needs to implement the @IBootstrapper@ interface. When Mig# is being executed on a database for the first time, it uses this interface to ask the application about the current version of the schema. With this information, Mig# initializes its versioning table. From this point on, Mig# overtakes the versioning of that specific database. When being called on the same database again, Mig# realizes that it already has its versioning table initialized and therefore does not invoke the bootstrapper interface a second time.
+
+In order to enable custom bootstrapping, call the @UseCustomBootstrapping@ method of the @Migrator@ class before executing migrations.
+
 h2. Tracing
 
 You can configure Mig#'s tracing using the @MigrationOptions@ type. There are three trace sources:
