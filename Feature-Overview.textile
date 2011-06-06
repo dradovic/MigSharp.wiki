@@ -11,6 +11,10 @@ h3. Multi-Module Support
 
 Sometimes modules of an application need to co-exist in the same database and have their own versioning. Mig# migrations can be annotated with a module name to allow for this scenario.
 
+h3. Scripting Support
+
+For the cases where software is not allowed to change the database schema on its own, Mig# comes with the option to script the migrations into SQL files which can then be inspected and run manually by DBAs.
+
 h3. Compatibility Validation and Knowledge Pool
 
 Migrations are checked for compatibility issues against all database platforms that you define should be supported by your application. This way, problems can be detected without first having to run the migration on a specific platform.
