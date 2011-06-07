@@ -79,13 +79,13 @@ The @MigrateAll@ method expects to get the assembly where your migrations are de
 
 If you need to downgrade or upgrade to a specific timestamp (version), you can use the @MigrateTo@ method (instead of @MigrateAll@). Whereas @MigrateAll@ simply executes all pending migrations, @MigrateTo@ targets a specific timestamp. If there are migrations with higher timestamps than the targeted timestamp that have already been executed before, these will be reversed by calling their @Down@ method. This is how you can undo migrations. If there is any migration on the path to to the targeted timestamp that cannot be reversed (i.e. only implements @IMigration@ instead of @IReversibleMigration@) you will get an @IrreversibleMigrationException@.
 
+There are more advanced options and methods on the @Migrator@ class that will not be treated here but the API should be self-explainable.
+
 h3. Scripting Migrations Into External SQL Files
 
 In some scenarios you might prefer to script the migrations into external files instead of executing them directly on a database. For this purpose you can use the @MigrationOptions@ class. Simply call the @OnlyScriptSqlTo@ method and specify a target directory for the scripts. If you want to execute and script files at the same time, call @ExecuteAndScriptSqlTo@.
 
 It is important to note that if you are executing custom ADO.NET logic using the @Execute@ call-back method, it is important to use the @IDbCommandExecutor@ interface (which can be retrieved from the @IRuntimeContext@) to execute non-queries against the database. This ensures that these changes are correctly recorded in the scripts. Also note that not all data types can be scripted (e.g. binary, GUID, etc.).
-
-There are more advanced options and methods on the @Migrator@ class that will not be treated here but the API should be self-explainable.
 
 h2. Specifying Schema Changes (The Fluent API)
 
