@@ -15,7 +15,7 @@ h3. Scripting Support
 
 For the cases where software is not allowed to change the database schema on its own, Mig# comes with the option to script the migrations into SQL files which can then be inspected and run manually by DBAs.
 
-h3. Compatibility Validation and Knowledge Pool
+h3. Portability Validation and Knowledge Pool
 
 Migrations are checked for compatibility issues against all database platforms that you define should be supported by your application. This way, problems can be detected without first having to run the migration on a specific platform.
 Also, validation messages do not only point out a problem, but also try to give helpful tips on how to resolve the issue. For example, if you are using the GUID data type in one of your migrations, you will get the following validation warning for Oracle:
