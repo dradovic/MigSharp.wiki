@@ -1,3 +1,7 @@
+h4. I'm getting a validation error for provider Y although I'm executing the migration for provider X
+
+That's on purpose :) Mig# is trying to push you towards portable migrations. Please read the Validation section in the [[Manual]].
+
 h4. How do I specify @NVARCHAR(MAX)@ or @CLOB@ as the data type of a column?
 
 Simply use @DbType.String@ without specifying the size. Depending on the chosen provider, this translates into @NVARCHAR(MAX)@ or @CLOB@.
