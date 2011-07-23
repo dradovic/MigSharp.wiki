@@ -142,6 +142,12 @@ You can remove validation against specific providers by using the @MigrationOpti
             ...
 ```
 
+h2. Console Application
+
+Mig# also comes with a console application called *Migrate* which exposes the most important functionality through a command-line interface. Run @Migrate.exe -help@ to get help on its usage.
+
+Note that *Migrate* currently is not available through *NuGet*.
+
 h2. Moving Away From a Legacy Versioning Mechanism
 
 h3. Custom Bootstrapping
