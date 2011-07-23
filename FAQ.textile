@@ -1,3 +1,5 @@
+h3. General
+
 h4. I'm getting a validation error for provider Y although I'm executing the migration for provider X
 
 That's on purpose :) Mig# is trying to push you towards portable migrations. Please read the Validation section in the [[Manual]].
@@ -49,6 +51,8 @@ h4. I'm getting a validation error saying that the maximum size of the decimal d
 
 This is a restriction of the decimal type of the CLR (see [[http://support.microsoft.com/kb/932288]]).
 
+h3. Compilation
+
 h4. The source code does not compile
 
 This is correct. Not all projects compile straight from the repository. Namely, the NUnit projects for database platforms that have external dependencies. These dependencies cannot be committed to the repository due to licensing and size issues. You have to download and install them yourself. For example Server Management Objects (SMO), or the SQL Server CE4 assemblies.
@@ -57,3 +61,9 @@ However, note that the main projects @MigSharp@ and @MigSharp.NUnit@ should alwa
 h4. How to compile for .NET 3.5?
 
 The MigSharp Visual Studio solution targets .NET 4.0. In order to compile for .NET 3.5, you need to resort to msbuild and specify @/property:TargetFX=3.5@ as an additional argument. Also, starting from 1.0.1, the compilation will expect @ILMerge.exe@ to reside in @MigSharp\lib@. You can download ILMerge from Microsoft for free. It cannot be committed to the sources because of its license (I assume; please correct me if I'm wrong).
+
+h3. Migrate (Command-line Interface)
+
+h4. Migrate does not find any migrations in my assembly
+
+Make sure that the assembly and Migrate match in terms of version of their MigSharp dependency. For example, if you are using Migrate 1.1.0, your assembly needs to compiled using Mig# 1.1.0.
