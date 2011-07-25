@@ -1,9 +1,5 @@
-h3. 1.1.0 (Q2/2011)
-* Support for SQLite
-* Command-line interface
-* Reverse engineer migration from existing schema (SQL Server)
-
 h3. Undefined
+* Reverse engineer initial migration from existing schema (SQL Server)
 * MsBuild task to trigger migrations
 * PowerShell commandlet to trigger migrations
 * Support for MySQL, PostgreSQL, and other platforms
