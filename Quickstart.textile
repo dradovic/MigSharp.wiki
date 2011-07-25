@@ -1,3 +1,5 @@
+Download the latest version of Mig#, and add a reference to the @MigSharp.dll@ in your project (@Migrate.exe@ is a command-line interface to Mig# which you do not need in order to write or execute migrations).
+
 First, you want to write a migration. You do this by implementing the @IMigration@ interface and applying the @MigrationExportAttribute@. For example:
 ```c#
     [MigrationExport]
