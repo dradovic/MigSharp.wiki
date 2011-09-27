@@ -1,9 +1,9 @@
 h3. Undefined
-* Reverse engineer initial migration from existing schema (SQL Server)
+* Auto-generation of initial migration from an existing schema (SQL Server)
 * MsBuild task to trigger migrations
 * PowerShell commandlet to trigger migrations
 * Support for MySQL, PostgreSQL, and other platforms
-* Baseline scripts / auto-generation of migrations from an existing schema
+* Baseline scripts(?)
 * Sort order option when creating indexes
 * CLUSTERED vs NON-CLUSTERED option when creating tables
 
