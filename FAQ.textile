@@ -1,5 +1,9 @@
 h3. General
 
+h4. How can I find out if my application is out-of-date in relation to the database schema?
+
+Use the @FetchMigrations@ method of the @Migrator@. It return an @IMigrationBatch@ which (since 2.*) has a @UnidentifiedMigrations@ property. Migrations that have been executed against the database but are not contained in the application are listed there.
+
 h4. I'm getting a validation error for provider Y although I'm executing the migration for provider X
 
 That's on purpose :) Mig# is trying to push you towards portable migrations. Please read the Validation section in the [[Manual]].
