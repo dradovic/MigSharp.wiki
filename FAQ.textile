@@ -1,5 +1,9 @@
 h3. General
 
+h4. Can I upgrade from Mig# 1.* to 2.* and use it with an existing database?
+
+Yes. Nothing has changed on the database-side (and nothing ever will). You can simply replace the 1.* dll with the new one. Most probably, your application will still compile. If not, read in CHANGES.txt what has changed and what to do. If this does not help, post a question :)
+
 h4. How can I find out if my application is out-of-date in relation to the database schema?
 
 Use the @FetchMigrations@ method of the @Migrator@. It return an @IMigrationBatch@ which (since 2.*) has a @UnidentifiedMigrations@ property. Migrations that have been executed against the database but are not contained in the application are listed there.
