@@ -1,3 +1,26 @@
+h3. Portability, Validation and Knowledge Pool
+
+One of Mig# main concerns is to ensure portability of the migrations which is crucial for applications supporting multiple database platforms. Developers should have not have to write provider specific code in their migrations nor in their DAL as this ends up in duplicated and hard-to-maintain code.
+Thus, Mig# checks migrations for compatibility issues against all database platforms that you define should be supported by your application. This way, problems can be detected without first having to run the migration on a specific platform.
+Also, validation messages do not only point out a problem, but also try to give helpful tips on how to resolve the issue. For example, if you are using the GUID data type in one of your migrations, you will get the following validation warning for Oracle:
+```
+   Migration '...' uses the data type 'Guid' which is not fully supported by 'Oracle': 
+   Requires custom ADO.NET code to convert to/from a byte array (call Guid.ToByteArray(), Guid(byte[]))
+   and the DbParameter.DbType must be set to DbType.Binary.
+```
+
+In this way, Mig# also thrives to become a source of insights for cross-db programming.
+
+The downside of this feature is that Mig# in general only supports features which are common between today's RDBMS. As an example, only data types that are exposed through System.Data.DbType are supported.
+
+h3. Support for Industry Standard Relational Databases
+
+Currently, Mig# offers support for SQL Server (2005/2008/CE), Oracle, Teradata and SQLite. Most of these also come with explicit ODBC support. Contributors for more are welcome :)
+
+As stated before, since portability of migrations is a main concern, only common and standard features are supported. For example SQL Server schemas are not supported as this feature is not available on other platforms.
+
+The support for SQL Server CE and SQLite has been added for light-weight integration testing.
+
 h3. Fluent Interface for Schema Modifications
 
 All schema modifications can be specified in C# or any .NET language and run on all supported database platforms. Mig# offers an intuitive fluent interface for these operations. Thus, developers can concentrate on what they do best: programming in the language of their choice instead of having to learn x SQL dialects.
@@ -14,24 +37,6 @@ Sometimes modules of an application need to co-exist in the same database and ha
 h3. Scripting Support
 
 For the cases where software is not allowed to change the database schema on its own, Mig# comes with the option to script the migrations into SQL files which can then be inspected and run manually by DBAs.
-
-h3. Portability Validation and Knowledge Pool
-
-Migrations are checked for compatibility issues against all database platforms that you define should be supported by your application. This way, problems can be detected without first having to run the migration on a specific platform.
-Also, validation messages do not only point out a problem, but also try to give helpful tips on how to resolve the issue. For example, if you are using the GUID data type in one of your migrations, you will get the following validation warning for Oracle:
-```
-   Migration '...' uses the data type 'Guid' which is not fully supported by 'Oracle': 
-   Requires custom ADO.NET code to convert to/from a byte array (call Guid.ToByteArray(), Guid(byte[]))
-   and the DbParameter.DbType must be set to DbType.Binary.
-```
-
-Thus, Mig# also thrives to become a source of insights for cross-db programming.
-
-h3. Support for Industry Standard Relational Databases
-
-Currently, Mig# offers support for SQL Server (2005/2008/CE), Oracle, Teradata and SQLite. Most of these also come with explicit ODBC support. More to come. Contributors are welcome :)
-
-Note that the support for SQL Server CE and SQLite is very handy for light-weight integration testing against a database.
 
 h3. Legacy Integration
 
