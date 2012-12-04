@@ -1,3 +1,5 @@
+If you enjoy the quality of this work and would like to have it continued, please "*donate*":https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VJHQ6J3EH2XJY&lc=CH&item_name=MigSharp&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted. Every contribution is highly appreciated!
+
 h4. [[Quickstart]]
 
 h4. [[Feature Overview]]
