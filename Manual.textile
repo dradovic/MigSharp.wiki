@@ -36,14 +36,95 @@ Note the usage of the indexer on the @Tables@ collection. This collection contai
 
 h4. Specifying the Timestamp (Version) of a Migration
 
-Mig# works with the concept of timestamps to denote specific database versions. Each migration is associated with one specific timestamp. A timestamp is simply a (@long@) number. So the question is, how does a migration specify the timestamp it belongs to? Answer: the timestamp is derived from the migration's type name. Each migration type name must be post-fixed with a (@long@) number.
+Mig# works with the concept of timestamps to denote specific database versions. There are two things you need to know about timestamps in Mig#:
 
-In practice, you have two options to choose from (both with their up and down-sides):
-# Use a linear naming scheme for your migrations (e.g. your migrations are called @Migration1@, @Migration2@, etc.).
-# Use time-stamp as version numbers (e.g. your migrations are called @Migration20110216175032@, @Migration20110216175412@, etc.).
+# Each migration is associated with one specific timestamp. 
+# A timestamp is simply a @long@ number, the higher the number, the newer the migration.
 
-The advantage of the first approach is that database versions are easier to read an interpret. The timestamp number corresponds to exactly to one specific version of the database.
-The advantage of the second approach is that you can always add "missing" migrations in-between existing migrations. Mig# always keeps record of *all* executed migrations. When it spots a missing entry in the history of the executed steps, it executes the corresponding migration. Thus, the second approach also allows for conflict-free parallel development of migrations. If two developers add migrations at about the same time and one commits before the other, there will be no conflict. Even if the second committer's migration might have a lower time-stamp, Mig# will pick it up and execute it. This is opposed to the first alternative in which developers need to coordinate their efforts.
+So the question is, how does a migration specify the timestamp it belongs to? 
+
+h5. Answer 1: The Mig# default is to derive the timestamp from the migration’s type name. In this scheme, each migration type name must be post-fixed with a @long@ number.
+
+Example migration names: 
+# @Migration1@, @Migration2@ - Would have timestamps of 1 and 2 respectively.
+# @Migration20110216175032@, @Migration20110216175412@ - Would have timestamps of 20110216175032 and 20110216175412
+
+Please see the section _Timestamp Approaches_ below for the relative merits of these two naming schemes.
+
+h5. Answer 2: If the default method of specifying timestamps does not suit your needs then you can customize how the timestamp is read from a migration by exporting a class which implements the @IMigrationTimestampProvider@ interface:
+
+```c#
+public interface IMigrationTimestampProvider
+{
+    long GetTimestamp(Type migration);
+}
+```
+
+As you can see, there's only one method to implement: the @GetTimestamp@ method. As a sole parameter, it gives you the type of the migration which, using reflection, allows you to examinine the migration to determine the timestamp.
+
+The following example shows how to create a timestamp provider which retrieves a timestamp for a migration by examining it for a @MigrationTimestamp@ attribute:
+
+The timestamp provider implementation:
+
+```c#
+[MigrationTimestampProviderExport]
+public class AttributeMigrationTimestampProvider : IMigrationTimestampProvider
+{
+    public long GetTimestamp(Type migration)
+    {
+        if (migration == null) throw new ArgumentNullException("migration");
+
+        // Examine the migration's metadata via reflection for the MigrationTimestampAttribute
+        var timestampAttr = (MigrationTimestampAttribute) migration.GetCustomAttributes(typeof (MigrationTimestampAttribute), false).FirstOrDefault();
+
+        if (timestampAttr == null)
+            throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, "Could find timestamp attribute on migration ({0}).", migration.Name));
+
+        // Retrieve the timestamp from the attribute
+        return timestampAttr.Timestamp;
+    }
+}
+```
+
+The timestamp attribute:
+
+```c#
+public sealed class MigrationTimestampAttribute : Attribute
+{
+    public long Timestamp { get; set; }
+
+    public MigrationTimestampAttribute(long timestamp)
+    {
+        Timestamp = timestamp;
+    }
+}
+```
+
+The migration:
+
+```c#
+[MigrationTimestamp(201211171825)]
+private class TimestampAttributeTestMigration : IMigration
+{
+  // ...
+}
+```
+
+For more examples of timestamp provider implementations, see the class @MigrationTimestampProviderTests@ in the @MigSharp.NUnit@ project.
+
+h5. Optional: Specifying the Module of a Timestamp Provider
+
+In order to support a multi-module scenario where each application module has its own database versioning all residing in the same database, Mig# allows for associating migrations with modules and upgrade (or downgrade) these independently. To support this scenario, timestamp providers can also be associated with a specific module. In order to associate a timestamp provider with a module, specify the optional ModuleName property in the @[MigrationTimestampProviderExport]@ attribute.
+
+h5. Timestamp Approaches
+
+Regardless of how your timestamp is being read from the migration, you have two timestamp approaches to choose from (both with their up and down-sides):
+
+1. Use a linear naming scheme for your migrations (e.g. your migrations are called @Migration1@, @Migration2@, etc.).
+2. Use time-stamp as version numbers (e.g. your migrations are called @Migration20110216175032@, @Migration20110216175412@, etc.).
+
+The advantage of the first approach is that database versions are easier to read and interpret. The timestamp number corresponds to exactly one specific version of the database.
+The advantage of the second approach is that you can always add “missing” migrations in-between existing migrations. Mig# always keeps a record of all executed migrations. When it spots a missing entry in the history of the executed steps, it executes the corresponding migration. Thus, the second approach also allows for conflict-free parallel development of migrations. If two developers add migrations at about the same time and one commits before the other, there will be no conflict. Even if the second committer’s migration might have a lower time-stamp, Mig# will pick it up and execute it. This is opposed to the first alternative in which developers need to coordinate their efforts.
 
 h4. Exporting a Migration
 
