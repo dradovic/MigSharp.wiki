@@ -74,6 +74,10 @@ h3. Client-side Migrations
 
 The connection and transaction objects used during the execution of a migration are exposed through a context object. They can be used if the need arises to load data to the client (who is executing the migration), transform it, and send it back to the database.
 
+h3. Schema changing library
+
+Since 2.2, Mig# supports executing schema changing operations directly without involving any versioning. This is done by calling the <code>BypassMigration</code> method. Its <code>IMigration</code> argument is executed without updating (or creating) any versioning information. Thus, Mig# can act as a library to change database schemas in a platform agnostic way.
+
 h3. Non-intrusiveness
 
 Migrations classes only need to implement an interface without the need of inheriting a base class.
