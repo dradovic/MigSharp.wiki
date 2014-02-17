@@ -1,8 +1,6 @@
 If you enjoy the quality of this work and would like to have it continued, please "*donate*":https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VJHQ6J3EH2XJY&lc=CH&item_name=MigSharp&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted. Every contribution is highly appreciated!
 
-You can get the binaries either using "NuGet":http://nuget.org/ (does not include the Migrate.exe console app) or download one of these:
-"MigSharp-3.5-2.1.0.zip":http://dl.dropbox.com/u/41179733/MigSharp/MigSharp-3.5-2.1.0.zip
-"MigSharp-4.0-2.1.0.zip":http://dl.dropbox.com/u/41179733/MigSharp/MigSharp-4.0-2.1.0.zip
+You can get the binaries using "NuGet":http://nuget.org/
 
 h4. [[Quickstart]]
 
