@@ -15,7 +15,7 @@ The downside of this feature is that Mig# in general only supports features whic
 
 h3. Support for Industry Standard Relational Databases
 
-Currently, Mig# offers support for SQL Server (2005/2008/2012/CE), Oracle, Teradata, MySQL and SQLite. Most of these also come with explicit ODBC support. Contributors for more are welcome :)
+Currently, Mig# offers support for SQL Server, SQL Server Express, Oracle, Teradata, MySQL and SQLite. Most of these also come with explicit ODBC support. Contributors for more are welcome :)
 
 As stated before, since portability of migrations is a main concern, only common and standard features are supported. For example SQL Server schemas are not supported as this feature is not available on other platforms.
 
