@@ -1,5 +1,7 @@
-h3. Undefined
+h3.  2.3.1
 * Auto-generation of initial migration from an existing schema (SQL Server)
+
+h3. Undefined
 * MsBuild task to trigger migrations
 * PowerShell commandlet to trigger migrations
 * Support for MySQL, PostgreSQL, and other platforms
