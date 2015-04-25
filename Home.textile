@@ -1,6 +1,6 @@
-One word before we start. I'm currently not in the position to be able to continue to work on Mig# for free. If you need a new feature in Mig# you have three options:
-* Wait until me or somebody needs and thus implements the feature.
-* Implement it yourself and issue a pull request respecting all the code quality standards such as having unit tests covering the new feature.
+One word before we start. If you need a new feature in Mig# you have three options:
+* Wait until me or somebody else needs and thus implements the feature.
+* Implement it yourself and issue a pull request respecting all the code quality standards such as having unit/integration tests covering the new feature.
 * Donate (see below) an amount to this project that represents an appropriate value exchange to cover the costs of me implementing it.
 
 If you enjoy the quality of this work and would like to have it continued, please "*donate*":https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VJHQ6J3EH2XJY&lc=CH&item_name=MigSharp&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted.
