@@ -5,9 +5,9 @@ h3. Undefined
 * MsBuild task to trigger migrations
 * PowerShell commandlet to trigger migrations
 * Support for MySQL, PostgreSQL, and other platforms
-* Baseline scripts(?)
 * Sort order option when creating indexes
 * CLUSTERED vs NON-CLUSTERED option when creating tables
+* Support for schemas
 
 
 All features will be prioritized according to corresponding requests.
