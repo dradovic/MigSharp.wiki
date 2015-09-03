@@ -29,7 +29,7 @@ As you can see, there's only one method to implement: the @Up@ method. As sole p
 
 This is it.
 
-bq. *Warning*: do *not* assign the return value of any command to a variable (in the example above, the return value of `CreateTable`). Particularly, do *not* assign the return value of indexers to a variable (in the example below, the value of `db.Tables["Customers"]`. *Reason*: Mig# needs to know in which order to execute the commands and it does so by internally starting to track the command on such an object at the time it is created/returned.
+bq. *Warning*: do *not* assign the return value of any command to a variable (in the example above, the return value of @CreateTable@). Particularly, do *not* assign the return value of indexers to a variable (in the example below, the value of @db.Tables["Customers"]@. *Reason*: Mig# needs to know in which order to execute the commands and it does so by internally starting to track the command on such an object at the time it is created/returned.
 
 Sometimes you also want to make your migration reversible (although this might be very hard to do for every migration). In this case, implement the @IReversibleMigration@ interface (which inherits from the @IMigration@ interface) which adds another method called @Down@. In our previous example you would do:
 ```c#
