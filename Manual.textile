@@ -247,7 +247,7 @@ In order to enable custom bootstrapping, call the @UseCustomBootstrapping@ metho
 
 h2. Tracing
 
-You can configure Mig#'s tracing using the @MigrationOptions@ type. There are three trace sources:
+You can globally configure Mig#'s tracing using the @Options@ type. There are three trace sources:
 * General
   Contains general trace messages.
 * Sql
@@ -257,7 +257,7 @@ You can configure Mig#'s tracing using the @MigrationOptions@ type. There are th
 
 You can set the trace levels for each of these individually. For instance, if you want to trace all SQL queries emitted to the database, call
 ```c#
-            MigrationOptions.SetSqlTraceLevel(SourceLevels.All);
+            Options.SetSqlTraceLevel(SourceLevels.All);
 ```
 
 h2. Implementing New Providers for Other Database Platforms
