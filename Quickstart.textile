@@ -1,3 +1,5 @@
+There are two ways of using Mig#. You can use it as a full-blown light-weight database migration library and/or - if you prefer writing DDL statements in C# - just as a schema modification library. This Quickstart covers both modes.
+
 First, you want to write a migration. You do this by implementing the @IMigration@ interface and applying the @MigrationExportAttribute@. For example:
 ```c#
     [MigrationExport]
