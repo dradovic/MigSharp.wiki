@@ -3,7 +3,7 @@ h2. Migrations
 Before starting to use Mig#, make sure to understand that Mig# is about portable migrations (see [[Feature Overview]]). If you are trying to leverage database platform specific functionality, Mig# is the wrong tool for you unless you want to use its custom SQL API (see below).
 
 h3. Writing Migrations
-
+supp
 h4. Definition
 
 bq. A migration (step) contains instructions of how to alter the state of a database from one version to another.
@@ -205,7 +205,7 @@ Basically, there are two ways of executing hand-rolled SQL in a migration. Both 
 
 h2. Validation
 
-When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warning (see below).
+When you execute a batch of migrations, Mig# first performs a validation on these migrations before doing anything physically on the database. Depending on the outcome of the validation, Mig# will then effectively perform the migrations on the database. The validation can result either in validation errors, or in validation warnings (see below).
 Although in general, Mig# tries to have a broad coverage of potential cross-db issues, its validation framework cannot substitute for real integration tests of your data access layer (DAL). If you are really serious about supporting a specific database platform, you must add integration tests for this specific platform to test your DAL (which Mig# typically is only a minor portion of it).
 
 h3. Validation Errors
@@ -216,15 +216,13 @@ h3. Validation Warnings
 
 Validation warnings are written to the general trace log. Once, the implication of a warning is understood, you can suppress specific warnings using the @MigrationOptions@ type (which is passed to the @Migrator@).
 
-h3. Supported Providers
+h3. Supported Platforms
 
-If you decide that your application will not support a specific database platform, then you can remove validation against the corresponding provider. Note that this should be quite a firm decision as adding support for a platform retrospectively is rather tedious when you have, for example, started using data types all over the place that are not supported by this platform.
-You can remove validation against specific providers by using the @MigrationOptions@ type. In the following example, validation for the ODBC Teradata provider is dropped:
+If your application supports multiple database platforms, then you can add validation against all supported platforms. This helps you write migrations that can execute on _all_ supported platforms. Note that this should be quite an early decision as adding support for a platform retrospectively is rather tedious when you have, for example, started using data types that are not supported by the other platform.
+You can add validation for other platforms by using the @MigrationOptions@ type. In the following example, validation for all Oracle platform starting in version 10g is added:
 ```c#
             var options = new MigrationOptions();
-            options.SupportedProviders.Remove(ProviderNames.TeradataOdbc);
-            var migrator = new Migrator(ConnectionString, ProviderNames.Oracle, options);
-            ...
+            options.SupportedPlatforms.AddOrReplaceMinimumRequirement(DbName.Oracle10g);
 ```
 
 h2. Console Application
