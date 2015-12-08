@@ -3,7 +3,7 @@ h2. Migrations
 Before starting to use Mig#, make sure to understand that Mig# is about portable migrations (see [[Feature Overview]]). If you are trying to leverage database platform specific functionality, Mig# is the wrong tool for you unless you want to use its custom SQL API (see below).
 
 h3. Writing Migrations
-supp
+
 h4. Definition
 
 bq. A migration (step) contains instructions of how to alter the state of a database from one version to another.
