@@ -1,6 +1,10 @@
+h2. Schema Altering
+
+Mig# can be used to modify database schemas directly without any version. Have a look at the [[Quickstart]] for an example. The fluent API used to specify the altering operations is the same like the one used for migrations. So read on for more information.
+
 h2. Migrations
 
-Before starting to use Mig#, make sure to understand that Mig# is mostly about portable migrations (see [[Feature Overview]]). If you are trying to leverage database platform specific functionality, Mig# is the wrong tool for you unless you want to use its custom SQL API (see below).
+Before starting to use Mig# as a migration library, make sure to understand that Mig# is mostly about portable migrations (see [[Feature Overview]]). If you are trying to leverage database platform specific functionality, Mig# is the wrong tool for you unless you want to use its custom SQL API (see below).
 
 h3. Writing Migrations
 
