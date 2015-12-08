@@ -1,5 +1,16 @@
 There are two ways of using Mig#. You can use it as a full-blown light-weight database migration library and/or - if you prefer writing DDL statements in C# - just as a schema modification library. This Quickstart covers both modes.
 
+h3. Schema Modifications Without Versioning (or How to Write DDL statements in C#)
+
+In order to change the schema of a database, you simply create a instance of @DbSchema@ and call the @Alter@ method on it. Using the fluent interface of Mig#, altering the schema becomes easy and readable. For example:
+```c#
+     var schema = new DbSchema(ConnectionString, DbName);
+     schema.Alter(db => db.Tables["Customer"].Rename("Customers"));
+```
+renames the "Customer" table to "Customers".
+
+h3. Migration Library
+
 First, you want to write a migration. You do this by implementing the @IMigration@ interface and applying the @MigrationExportAttribute@. For example:
 ```c#
     [MigrationExport]
