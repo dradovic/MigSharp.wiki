@@ -28,6 +28,10 @@ h3. Automatic Versioning
 
 Mig# keeps track of which migrations have been executed on a specific database and only applies missing ones.
 
+h3. Support for Aggregate Migrations
+
+TODO
+
 h3. Multi-Module Support
 
 Sometimes modules of an application need to co-exist in the same database and have their own versioning. Mig# migrations can be annotated with a module name to allow for this scenario.
