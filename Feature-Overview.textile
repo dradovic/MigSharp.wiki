@@ -30,7 +30,7 @@ Mig# keeps track of which migrations have been executed on a specific database a
 
 h3. Support for Aggregate Migrations
 
-Multiple migrations can be aggregated into aggregate migrations so that individual migrations do not have to be executed individually. This allows for something like base-lines where an empty database can be initialized in a fast-forward manner. The command-line tool `Generate.exe` allows for an automatic reverse-engineering of an existing database schema into an aggregate migration.
+Multiple migrations can be aggregated into aggregate migrations so that individual migrations do not have to be executed individually. This allows for something like base-lines where an empty database can be initialized in a fast-forward manner. The command-line tool @Generate.exe@ allows for an automatic reverse-engineering of an existing database schema into an aggregate migration.
 
 h3. Multi-Module Support
 
